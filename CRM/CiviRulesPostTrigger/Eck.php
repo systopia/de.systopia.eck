@@ -2,6 +2,13 @@
 
 declare(strict_types = 1);
 
+// phpcs:disable PSR1.Files.SideEffects
+if (!class_exists('CRM_Civirules_Trigger_Post')) {
+  // Class depends on CiviRules
+  return;
+}
+// phpcs:enable
+
 class CRM_CiviRulesPostTrigger_Eck extends CRM_Civirules_Trigger_Post {
 
   /**
