@@ -108,6 +108,10 @@ foreach ($bootstrapFiles as $bootstrapFile) {
         addExtensionToClassLoader($loader, $extension, $civiCrmCoreExtDir);
       }
 
+      foreach (glob(__DIR__ . '/mixin/lib/civimix-schema@*.phar') ?: [] as $phar) {
+        $loader->addPsr4('CiviMix\\Schema\\', ["phar://$phar/src"]);
+      }
+
       $loader->register();
 
       break;
