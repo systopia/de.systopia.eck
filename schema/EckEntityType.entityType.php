@@ -67,7 +67,7 @@ return [
     'in_recent' => [
       'title' => E::ts('In Recent Items'),
       'sql_type' => 'boolean',
-      'input_type' => 'CheckBox',
+      'input_type' => 'Toggle',
       'required' => TRUE,
       'description' => E::ts('Does this entity type get added to the recent items list'),
       'default' => TRUE,

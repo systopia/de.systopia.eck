@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 use CRM_Eck_ExtensionUtil as E;
 use Civi\Api4\EckEntityType;
-use Civi\Eck\Utils;
+use Civi\Api4\SearchDisplay;
 
 /**
  * Form controller class
@@ -101,7 +101,7 @@ class CRM_Eck_Form_EntityType extends CRM_Core_Form {
 
       $fields = \Civi::entity('EckEntityType')->getSupportedFields();
 
-      foreach (['label', 'name', 'icon'] as $fieldName) {
+      foreach (['label', 'name', 'icon', 'in_recent'] as $fieldName) {
         $field = $fields[$fieldName] ?? NULL;
         if ($field) {
           $this->addField(
@@ -121,8 +121,6 @@ class CRM_Eck_Form_EntityType extends CRM_Core_Form {
           );
         }
       }
-      // TODO: After bumping Civi compat to 6.9+ this can be done with metadata & the addField array above
-      $this->addToggle('in_recent', $fields['in_recent']['title']);
     }
     if ($this->_action === CRM_Core_Action::UPDATE) {
       $this->getElement('name')->freeze();
@@ -134,10 +132,18 @@ class CRM_Eck_Form_EntityType extends CRM_Core_Form {
 
       // Embed search displays for subtypes and custom fields
       Civi::service('angularjs.loader')->addModules(['crmSearchDisplayTable']);
-      $subtypeFilter = ['grouping' => ['=' => $this->_entityTypeName]];
-      $this->assign('subtypeDisplay', Utils::searchDisplayMarkup('ECK_Subtypes', 'ECK_Subtypes', $subtypeFilter));
-      $groupFilter = ['extends' => 'Eck_' . $this->_entityTypeName];
-      $this->assign('groupDisplay', Utils::searchDisplayMarkup('ECK_Custom_Groups', 'ECK_Custom_Groups', $groupFilter));
+      $this->assign(
+        'subtypeDisplay',
+        $this->getSearchDisplayMarkup('ECK_Subtypes', 'ECK_Subtypes', ['grouping' => ['=' => $this->_entityTypeName]])
+      );
+      $this->assign(
+        'groupDisplay',
+        $this->getSearchDisplayMarkup(
+          'ECK_Custom_Groups',
+          'ECK_Custom_Groups',
+          ['extends' => 'Eck_' . $this->_entityTypeName]
+        )
+      );
     }
     elseif ($this->_action == CRM_Core_Action::DELETE) {
       $submit_button_caption = E::ts('Delete');
@@ -257,6 +263,22 @@ class CRM_Eck_Form_EntityType extends CRM_Core_Form {
       }
     }
     return $elementNames;
+  }
+
+  /**
+   * @param string $searchName
+   * @param string $displayName
+   * @param array<string, mixed> $filters
+   * @return string|null
+   */
+  private function getSearchDisplayMarkup(string $searchName, string $displayName, array $filters): ?string {
+    $display = SearchDisplay::getMarkup(FALSE)
+      ->addWhere('name', '=', $displayName)
+      ->addWhere('saved_search_id.name', '=', $searchName)
+      ->setFilters($filters)
+      ->execute()
+      ->first();
+    return $display['markup'] ?? NULL;
   }
 
 }
