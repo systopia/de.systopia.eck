@@ -166,22 +166,6 @@ class CRM_Eck_Form_EntityType extends CRM_Core_Form {
   }
 
   /**
-   * TODO: Remove this shim after bumping Civi compat to 6.9+
-   *
-   * @param string $name
-   * @param string $title
-   * @param array $attributes
-   * @param bool $required
-   * @return HTML_QuickForm_Element
-   */
-  public function addToggle(string $name, string $title, array $attributes = [], bool $required = FALSE) {
-    if (is_callable('CRM_Core_Form::addToggle')) {
-      return parent::addToggle($name, $title, $attributes, $required);
-    }
-    return $this->add('advcheckbox', $name, $title, NULL, $required);
-  }
-
-  /**
    * {@inheritDoc}
    */
   public function setDefaultValues() {
