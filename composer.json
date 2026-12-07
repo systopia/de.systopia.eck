@@ -20,8 +20,8 @@
     },
     "require": {
         "php": "^8.1",
-        "civicrm/civicrm-core": ">=5.82",
-        "civicrm/civicrm-packages": ">=5.82"
+        "civicrm/civicrm-core": ">=6.16",
+        "civicrm/civicrm-packages": ">=6.16"
     },
     "autoload": {
         "classmap": ["ComposerHelper.php"]
