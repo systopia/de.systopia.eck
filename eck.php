@@ -127,23 +127,6 @@ function _eck_get_table_name(string $entityTypeName): string {
 }
 
 /**
- * Implements hook_civicrm_buildForm().
- *
- * Hack to set default value on custom group form.
- *
- * Workaround for older versions of CiviCRM; fixed in core by https://github.com/civicrm/civicrm-core/pull/34456
- * TODO: Remove this after core version requirement is bumped to 6.12
- */
-function eck_civicrm_buildForm(string $formName, \CRM_Core_Form $form): void {
-  if ($formName === 'CRM_Custom_Form_Group' && $form->get('action') === CRM_Core_Action::ADD) {
-    $extendsVal = \CRM_Utils_Request::retrieve('extends', 'String');
-    if (isset($extendsVal)) {
-      $form->setDefaults(['extends' => $extendsVal]);
-    }
-  }
-}
-
-/**
  * Implements hook_civicrm_scanClasses().
  *
  * @phpstan-param array<string> $classes
