@@ -92,12 +92,13 @@ function eck_civicrm_pre(string $op, string $objectName, int|string|null $id, ar
  * Implements hook_civicrm_post().
  *
  * @phpstan-param array<string, mixed> $params
+ * @phpstan-param mixed|null $objectRef
  */
 function eck_civicrm_post(
   string $op,
   string $objectName,
   int|string|null $id,
-  ?object $objectRef = NULL,
+  $objectRef = NULL,
   ?array $params = NULL
 ): void {
   $id = ($id !== '' && $id !== NULL) ? (int) $id : NULL;
