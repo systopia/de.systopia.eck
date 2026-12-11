@@ -123,7 +123,6 @@ class EckEntityTest extends TestCase implements HeadlessInterface, Transactional
         ->execute();
       self::fail();
     }
-    // @phpstan-ignore-next-line
     catch (\Exception $e) {
       // @ignoreException
     }
